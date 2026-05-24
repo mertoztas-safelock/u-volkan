@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Olay | U-VOLKAN</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+
+<header class="detail-header">
+    <a href="/">‹</a>
+    <div>
+        <h1>Yeni Olay</h1>
+        <p>Final montaj saha kaydı</p>
+    </div>
+    <span>＋</span>
+</header>
+
+<main class="content">
+<form method="POST" enctype="multipart/form-data" class="form">
+
+<label>Bölüm
+<select name="bolum" required>
+    <option>Hidrolik</option>
+    <option>Alt Yapı</option>
+</select>
+</label>
+
+<label>Olay Tipi
+<select name="olay_tipi" required>
+    <option>Eksik Parça</option>
+    <option>Yanlış Malzeme</option>
+    <option>Fazla Malzeme</option>
+    <option>Ürün Ağacı Eksik</option>
+    <option>Montaj Uyuşmazlığı</option>
+    <option>Tasarım Hatası</option>
+    <option>Üretimde Bulunamadı</option>
+    <option>İade</option>
+    <option>Planlama Problemi</option>
+    <option>Revize Gerekiyor</option>
+    <option>Teknik Not</option>
+</select>
+</label>
+
+<label>Proje No
+<input name="proje_no" required placeholder="PRJ-2026-001">
+</label>
+
+<label>Parça / Resim No
+<input name="parca_no" placeholder="Varsa gir">
+</label>
+
+<label>Malzeme Adı
+<input name="malzeme_adi" placeholder="Varsa gir">
+</label>
+
+<label>Parça Akışı
+<select name="parca_akisi">
+    <option>İmalat Parçası</option>
+    <option>Direkt Tedarik</option>
+    <option>Depo Stok</option>
+</select>
+</label>
+
+<label>Aşama / Konum
+<select name="asama">
+    <option>Kesim</option>
+    <option>Büküm</option>
+    <option>Kaynak</option>
+    <option>Boya</option>
+    <option>Satın Alma</option>
+    <option>Depo</option>
+    <option>Montaj</option>
+    <option>Ustada</option>
+    <option>Bulunamadı</option>
+</select>
+</label>
+
+<label>Açıklama
+<textarea name="aciklama" required placeholder="Ne oldu, ne eksik, nerede bekliyor?"></textarea>
+</label>
+
+<label>Bilgi Alınan Kişi
+<input name="bilgi_alinan_kisi" required placeholder="Bilgiyi kim verdi?">
+</label>
+
+<label>Kimde
+<input name="kimde" placeholder="Parça veya iş şu an kimde?">
+</label>
+
+<label>Sorumlu Bölüm
+<select name="sorumlu_bolum" required>
+    <option>Ar-Ge</option>
+    <option>Depo</option>
+    <option>Planlama</option>
+    <option>Üretim</option>
+    <option>Satın Alma</option>
+    <option>Kesim</option>
+    <option>Büküm</option>
+    <option>Kaynak</option>
+    <option>Boya</option>
+    <option>Final Montaj</option>
+</select>
+</label>
+
+<label>Durum
+<select name="durum" required>
+    <option>Açık</option>
+    <option>Bekliyor</option>
+    <option>Üretimde</option>
+    <option>Depo Bekliyor</option>
+    <option>Planlama Bekliyor</option>
+    <option>Ar-Ge Bekliyor</option>
+    <option>Revize Bekliyor</option>
+    <option>İade Edildi</option>
+    <option>Çözüldü</option>
+    <option>Kapandı</option>
+</select>
+</label>
+
+<label>Öncelik
+<select name="oncelik" required>
+    <option>Normal</option>
+    <option>Yüksek</option>
+    <option>Kritik</option>
+</select>
+</label>
+
+<label>Aksiyon / Yapılacak İş
+<textarea name="aksiyon" placeholder="Depoya sorulacak, Ar-Ge’ye bildirilecek..."></textarea>
+</label>
+
+<label>Fotoğraf
+<input type="file" name="foto" accept="image/*" capture="environment">
+</label>
+
+<button class="save" type="submit">Kaydet</button>
+
+</form>
+</main>
+
+</div>
+
+</body>
+</html>

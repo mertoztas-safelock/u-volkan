@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U-VOLKAN</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="splash">
+    <div class="splash-inner">
+        <img src="/static/volkan-logo.jpg" class="splash-logo">
+        <div class="loader"><span></span></div>
+        <p>Yükleniyor...</p>
+    </div>
+</div>
+
+<div class="app">
+
+<header class="header">
+    <button>☰</button>
+    <div class="brand">
+        <img src="/static/volkan-logo.jpg">
+        <small>crafted technology</small>
+    </div>
+    <button>◉</button>
+</header>
+
+<main class="content">
+
+    <div class="actions">
+        <a href="/new" class="btn red">＋ Yeni Olay</a>
+        <a href="/reports" class="btn dark">▣ Raporlar</a>
+    </div>
+
+    <form class="search-box" method="GET">
+        <input type="text" name="search" placeholder="Genel Arama" value="{{ request.args.get('search', '') }}">
+        <button type="button" onclick="document.body.classList.toggle('filters-open')">Filtrele</button>
+
+        <div class="filters">
+            <select name="bolum">
+                <option value="">Bölüm</option>
+                <option>Hidrolik</option>
+                <option>Alt Yapı</option>
+            </select>
+
+            <select name="durum">
+                <option value="">Durum</option>
+                <option>Açık</option>
+                <option>Bekliyor</option>
+                <option>Üretimde</option>
+                <option>Depo Bekliyor</option>
+                <option>Planlama Bekliyor</option>
+                <option>Ar-Ge Bekliyor</option>
+                <option>Revize Bekliyor</option>
+                <option>İade Edildi</option>
+                <option>Çözüldü</option>
+                <option>Kapandı</option>
+            </select>
+
+            <select name="oncelik">
+                <option value="">Öncelik</option>
+                <option>Normal</option>
+                <option>Yüksek</option>
+                <option>Kritik</option>
+            </select>
+
+            <button type="submit">Uygula</button>
+        </div>
+    </form>
+
+    <section class="cards">
+        {% for event in events %}
+        <a href="/event/{{ event.id }}" class="card">
+            <div class="card-top">
+                <div>
+                    <h2>{{ event.olay_no }}</h2>
+                    <p>Proje: {{ event.proje_no or "-" }}</p>
+                </div>
+
+                <div class="meta">
+                    <span class="badge {{ event.oncelik }}">{{ event.oncelik }}</span>
+                    <span class="status">{{ event.durum }}</span>
+                </div>
+            </div>
+
+            <div class="card-info">
+                <span>▤ {{ event.bolum or "-" }}</span>
+                <span>⌁ {{ event.olay_tipi or "-" }}</span>
+                <span>{{ event.tarih or "-" }}</span>
+            </div>
+
+            <p class="desc">{{ event.aciklama or "Açıklama yok." }}</p>
+
+            <div class="card-bottom">
+                <span>{{ event.sorumlu_bolum or "-" }}</span>
+                <span>›</span>
+            </div>
+        </a>
+        {% else %}
+        <div class="empty">
+            <h2>Kayıt yok</h2>
+            <p>İlk olayı açmak için Yeni Olay butonuna bas.</p>
+        </div>
+        {% endfor %}
+    </section>
+
+</main>
+
+<nav class="bottom-nav">
+    <a href="/" class="active">⌂<span>Ana Sayfa</span></a>
+    <a href="/">▤<span>Olaylar</span></a>
+    <a href="/reports">▣<span>Raporlar</span></a>
+    <a href="#">⚙<span>Ayarlar</span></a>
+</nav>
+
+</div>
+
+<script>
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("splash").classList.add("hide");
+    }, 900);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event.olay_no }} | U-VOLKAN</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+
+<header class="detail-header">
+    <a href="/">‹</a>
+    <div class="brand small">
+        <img src="/static/volkan-logo.jpg">
+    </div>
+    <span>⋮</span>
+</header>
+
+<main class="content">
+
+<section class="detail-title">
+    <h1>{{ event.olay_no }}</h1>
+    <div>
+        <span class="badge {{ event.oncelik }}">{{ event.oncelik }}</span>
+        <span class="pill">{{ event.durum }}</span>
+    </div>
+    <p>{{ event.tarih }}</p>
+</section>
+
+<section class="detail-list">
+    <div><span>Proje No</span><b>{{ event.proje_no or "-" }}</b></div>
+    <div><span>Bölüm</span><b>{{ event.bolum or "-" }}</b></div>
+    <div><span>Olay Tipi</span><b>{{ event.olay_tipi or "-" }}</b></div>
+    <div><span>Parça No</span><b>{{ event.parca_no or "-" }}</b></div>
+    <div><span>Malzeme</span><b>{{ event.malzeme_adi or "-" }}</b></div>
+    <div><span>Parça Akışı</span><b>{{ event.parca_akisi or "-" }}</b></div>
+    <div><span>Konum</span><b>{{ event.asama or "-" }}</b></div>
+    <div><span>Bilgi Alınan Kişi</span><b>{{ event.bilgi_alinan_kisi or "-" }}</b></div>
+    <div><span>Kimde</span><b>{{ event.kimde or "-" }}</b></div>
+    <div><span>Sorumlu Bölüm</span><b>{{ event.sorumlu_bolum or "-" }}</b></div>
+</section>
+
+<section class="note">
+    <h3>Açıklama</h3>
+    <p>{{ event.aciklama or "-" }}</p>
+</section>
+
+<section class="note">
+    <h3>Aksiyon</h3>
+    <p>{{ event.aksiyon or "-" }}</p>
+</section>
+
+{% if event.fotograf %}
+<img class="photo" src="/static/uploads/{{ event.fotograf }}">
+{% endif %}
+
+<div class="actions two">
+    <a href="/close/{{ event.id }}" class="btn green">✓ Kapat</a>
+    <a href="/" class="btn dark">← Geri</a>
+</div>
+
+</main>
+
+<nav class="bottom-nav">
+    <a href="/" class="active">⌂<span>Ana Sayfa</span></a>
+    <a href="/">▤<span>Olaylar</span></a>
+    <a href="/reports">▣<span>Raporlar</span></a>
+    <a href="#">⚙<span>Ayarlar</span></a>
+</nav>
+
+</div>
+
+</body>
+</html>

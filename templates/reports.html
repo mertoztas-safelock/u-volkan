@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raporlar | U-VOLKAN</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+
+<header class="detail-header">
+    <a href="/">‹</a>
+    <div>
+        <h1>Raporlar</h1>
+        <p>Final montaj özet ekranı</p>
+    </div>
+    <span>▣</span>
+</header>
+
+<main class="content">
+
+<section class="report-grid">
+    <div class="report main"><h2>{{ total }}</h2><p>Toplam Olay</p></div>
+    <div class="report"><h2>{{ open_count }}</h2><p>Açık Olay</p></div>
+    <div class="report"><h2>{{ closed_count }}</h2><p>Kapanan</p></div>
+    <div class="report danger"><h2>{{ critical_count }}</h2><p>Kritik</p></div>
+    <div class="report"><h2>{{ hydraulic_count }}</h2><p>Hidrolik</p></div>
+    <div class="report"><h2>{{ altyapi_count }}</h2><p>Alt Yapı</p></div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+    <a href="/">⌂<span>Ana Sayfa</span></a>
+    <a href="/">▤<span>Olaylar</span></a>
+    <a href="/reports" class="active">▣<span>Raporlar</span></a>
+    <a href="#">⚙<span>Ayarlar</span></a>
+</nav>
+
+</div>
+
+</body>
+</html>
